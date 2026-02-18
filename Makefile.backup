@@ -1,0 +1,23 @@
+# Variables
+CC = gcc
+CFLAGS = -Wall -g
+TARGET = programa
+OBJS = main.o operaciones.o
+
+# Target por defecto (el primero)
+all: $(TARGET)
+
+# Regla para enlazar el ejecutable
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^
+
+# Regla implícita para compilar .c a .o
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Limpiar archivos generados
+clean:
+	rm -f $(OBJS) $(TARGET)
+
+# Declarar targets que no son archivos
+.PHONY: all clean
